@@ -674,6 +674,12 @@ if __name__ == '__main__':
         _ = portrait_vids.setdefault(vname, vid) # prevent printing
         if vid == 'rCopy_': # Robocopy or Rough Copy
             portrait_vids[vname] = 'rCopy'
+    with open('image_processing/input/portrait_vid.json', 'r', encoding='utf-8') as fp: # record post-gushen-era portraits
+        old_vids = json.load(fp)
+        with open('image_processing/input/portrait/README.md', 'a') as md:
+            for vname in portrait_vids:
+                if vname not in old_vids:
+                    md.write('* {} ({})\n'.format(vname, portrait_vids[vname]))
     file.save(portrait_vids, 'image_processing/input/portrait_vid.json', True)
 
     version = get_version()
